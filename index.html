@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FEXZ KIPAS - Private Server</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0d121d;
+            --card-bg: #161b29;
+            --primary-blue: #3b46ff;
+            --secondary-blue: #2329a1;
+            --light-blue: #5c67f2;
+            --status-green: #00ff88;
+            --status-yellow: #ffcc00;
+            --text-gray: #a0aec0;
+            --verify-blue: #1DA1F2;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* --- Navbar --- */
+        .navbar { width: 90%; max-width: 500px; display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .profile-box { display: flex; align-items: center; }
+        .profile-img { width: 42px; height: 42px; border-radius: 8px; margin-right: 12px; border: 1px solid #333; object-fit: cover; }
+        .profile-name h3 { margin: 0; font-size: 15px; letter-spacing: 0.5px; line-height: 1.2; display: flex; align-items: center; gap: 5px; }
+        .verify-icon { color: var(--verify-blue); font-size: 12px; }
+        .profile-name span { color: var(--light-blue); font-size: 13px; font-weight: bold; display: block; }
+        .btn-saluran { background: #1a1f2e; border: 1px solid #333; padding: 8px 15px; border-radius: 20px; color: white; text-decoration: none; font-size: 12px; font-weight: bold; }
+
+        /* --- Banner Bergerak --- */
+        .banner-section { text-align: center; margin: 20px 0; }
+        .maskot-img { 
+            width: 160px; margin-bottom: -15px; position: relative; z-index: 2;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .text-red { 
+            color: #ff3b3b; font-weight: 900; font-size: 22px; font-style: italic; margin: 0; 
+            text-transform: uppercase; text-shadow: 2px 2px 0px #000; -webkit-text-stroke: 0.5px black; 
+        }
+        .text-white { 
+            font-weight: bold; font-size: 24px; margin: -5px 0 0 0; text-transform: uppercase;
+            text-shadow: 2px 2px 0px #000;
+            background: linear-gradient(90deg, #fff, #5c67f2, #fff);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* --- Status Pills --- */
+        .status-pill { background: rgba(255,255,255,0.03); border: 1px solid #1e2533; border-radius: 50px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: center; align-items: center; font-size: 13px; font-weight: bold; width: 90%; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; }
+        .glow-green { background: var(--status-green); box-shadow: 0 0 10px var(--status-green); animation: pulse 2s infinite; }
+        .glow-yellow { background: var(--status-yellow); box-shadow: 0 0 10px var(--status-yellow); }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        /* --- Page Management --- */
+        .page { display: none; width: 100%; max-width: 500px; padding: 15px; box-sizing: border-box; }
+        .active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- Buttons --- */
+        .btn-blue { 
+            display: flex; align-items: center; justify-content: center; 
+            background: linear-gradient(to bottom, var(--primary-blue), var(--secondary-blue)); 
+            padding: 18px; border-radius: 12px; margin-bottom: 12px; color: white; 
+            text-decoration: none; font-weight: bold; gap: 15px; text-transform: uppercase; 
+            cursor: pointer; transition: 0.2s; border: none; width: 100%;
+        }
+        .btn-blue:active { transform: scale(0.97); }
+        .btn-tiktok { background: #000000; border: 1px solid #333; }
+
+        /* --- Detail Card --- */
+        .detail-card { background: #1a2235; border-radius: 20px; padding: 25px; border: 1px solid #2d3748; }
+        .sub-btn-link { background: #5c67f2; color: white; padding: 18px; border-radius: 12px; text-align: center; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
+
+        /* --- Footer --- */
+        .footer { text-align: center; margin-top: 50px; padding-bottom: 40px; color: var(--text-gray); font-size: 14px; line-height: 1.6; }
+        .footer b { color: white; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="profile-box">
+            <img src="https://convertly.hanzcode.mra.my.id/uploads/webp/b95db6cc64557682e4abb491a42f4efd.webp" class="profile-img">
+            <div class="profile-name">
+                <h3>FEXZ <i class="fas fa-check-circle verify-icon"></i></h3>
+                <span>KIPAS</span>
+            </div>
+        </div>
+        <a href="https://ffkipas.my.id/saluran" class="btn-saluran"><i class="fab fa-whatsapp"></i> Saluran</a>
+    </nav>
+
+    <div id="home-page" class="page active">
+        <div class="banner-section">
+            <img src="https://convertly.hanzcode.mra.my.id/uploads/webp/cb92ae28a772b324a58cb5dd8d597acd.webp" class="maskot-img">
+            <p class="text-red">KIPAS PRIVATE SERVER</p>
+            <p class="text-white">BERDIRI SEJAK 2023</p>
+        </div>
+
+        <div class="status-pill">
+            <span class="dot glow-green"></span> STATUS: <span style="color:var(--status-green)">&nbsp;ONLINE</span>
+        </div>
+        <div class="status-pill">
+            <span class="dot glow-yellow"></span> BERHASIL DOWNLOAD: <span id="realtime-counter" style="color:var(--status-yellow); margin-left: 5px;">0</span>
+        </div>
+
+        <a class="btn-blue" onclick="showPage('download-page')">
+            <i class="fas fa-download" style="font-size:24px"></i>
+            <div style="text-align:center">FFKIPAS OB 52 <br><small style="font-weight:normal; font-size:11px; opacity:0.7">(451 MB.)</small></div>
+        </a>
+
+        <a href="https://ffkipas.my.id/panel" target="_blank" class="btn-blue">
+            <i class="fas fa-tools"></i> PANEL FFKIPAS
+        </a>
+
+        <a href="https://ffkipas.my.id/verifyuid" target="_blank" class="btn-blue">
+            <i class="fas fa-user-check"></i> VERIF MANUAL
+        </a>
+
+        <a href="https://adenpedia.my.id/" target="_blank" class="btn-blue">
+            <i class="fas fa-shopping-cart"></i> FAKE TOP UP
+        </a>
+
+        <a href="https://www.tiktok.com/@fizasukacewek1" target="_blank" class="btn-blue btn-tiktok">
+            <i class="fab fa-tiktok"></i> TIKTOK
+        </a>
+    </div>
+
+    <div id="download-page" class="page">
+        <div style="text-align:center; margin-top:20px;">
+            <h1 style="font-size:32px; margin:0">Download <span style="color:var(--light-blue)">KPS</span></h1>
+            <p style="color:var(--text-gray)">Pilih Perangkat Kamu</p>
+            <a href="#" onclick="showPage('home-page')" style="color:var(--light-blue); text-decoration:none; font-size:14px; display:block; margin-top:10px;">
+                <i class="fas fa-home"></i> Kembali &rarr;
+            </a>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:12px; margin:30px 0;">
+            <a class="btn-blue" style="width:80%;" onclick="showPage('android-detail')"><i class="fab fa-android"></i> Android</a>
+            <a class="btn-blue" style="width:80%; background:#2d3748;"><i class="fab fa-apple"></i> iOS</a>
+        </div>
+    </div>
+
+    <div id="android-detail" class="page">
+        <div class="detail-card">
+            <h2 style="margin:0 0 25px 0"><i class="fab fa-android"></i> Android</h2>
+            <span style="color:var(--light-blue); font-weight:bold; display:block; margin-bottom:15px">Link Download</span>
+            
+            <a href="https://sfl.gl/uemBRv" target="_blank" class="sub-btn-link">GAPERLU OBB LAGI (FIX EROR)</a>
+            <a href="https://sfl.gl/P8Sq8C9" target="_blank" class="sub-btn-link"><i class="fas fa-file-code"></i> JSON CONFIG (LAYAR HITAM)</a>
+            
+            <a onclick="showPage('download-page')" style="color:var(--light-blue); text-decoration:none; display:block; text-align:center; margin-top:20px; cursor:pointer;">&larr; Kembali</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <b>FEXZ KIPAS © 2026</b><br>
+        Follow TikTok: <b>@fizasukacewek1</b>
+    </div>
+
+    <script>
+        let currentCount = 0;
+        const targetInitial = 1460964;
+        const el = document.getElementById('realtime-counter');
+
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function startInitialCounter() {
+            let step = Math.ceil(targetInitial / 80);
+            let timer = setInterval(() => {
+                currentCount += step;
+                if (currentCount >= targetInitial) {
+                    currentCount = targetInitial;
+                    clearInterval(timer);
+                    startRealtimeUpdate();
+                }
+                el.innerText = currentCount.toLocaleString('id-ID');
+            }, 20);
+        }
+
+        function startRealtimeUpdate() {
+            setInterval(() => {
+                currentCount += 1;
+                el.innerText = currentCount.toLocaleString('id-ID');
+                el.style.textShadow = "0 0 10px #ffcc00";
+                setTimeout(() => el.style.textShadow = "none", 500);
+            }, Math.floor(Math.random() * 4000) + 3000);
+        }
+
+        window.onload = startInitialCounter;
+    </script>
+</body>
+</html>
