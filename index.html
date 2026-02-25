@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FEXZ KIPAS - Private Server</title>
+    <title>FEXZ</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
@@ -34,40 +34,28 @@
         .navbar { width: 90%; max-width: 500px; display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
         .profile-box { display: flex; align-items: center; }
         .profile-img { width: 42px; height: 42px; border-radius: 8px; margin-right: 12px; border: 1px solid #333; object-fit: cover; }
-        .profile-name h3 { margin: 0; font-size: 15px; letter-spacing: 0.5px; line-height: 1.2; display: flex; align-items: center; gap: 5px; }
+        .profile-name h3 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 5px; }
         .verify-icon { color: var(--verify-blue); font-size: 12px; }
         .profile-name span { color: var(--light-blue); font-size: 13px; font-weight: bold; display: block; }
-        .btn-saluran { background: #1a1f2e; border: 1px solid #333; padding: 8px 15px; border-radius: 20px; color: white; text-decoration: none; font-size: 12px; font-weight: bold; }
+        .btn-saluran { background: #ff0000; border: 1px solid #cc0000; padding: 8px 15px; border-radius: 20px; color: white; text-decoration: none; font-size: 12px; font-weight: bold; display: flex; align-items: center; gap: 5px; }
 
-        /* --- Banner Bergerak --- */
+        /* --- Banner --- */
         .banner-section { text-align: center; margin: 20px 0; }
-        .maskot-img { 
-            width: 160px; margin-bottom: -15px; position: relative; z-index: 2;
-            animation: float 3s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-        }
-        .text-red { 
-            color: #ff3b3b; font-weight: 900; font-size: 22px; font-style: italic; margin: 0; 
-            text-transform: uppercase; text-shadow: 2px 2px 0px #000; -webkit-text-stroke: 0.5px black; 
-        }
-        .text-white { 
-            font-weight: bold; font-size: 24px; margin: -5px 0 0 0; text-transform: uppercase;
-            text-shadow: 2px 2px 0px #000;
-            background: linear-gradient(90deg, #fff, #5c67f2, #fff);
-            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            animation: shine 3s linear infinite;
-        }
+        .maskot-img { width: 160px; margin-bottom: -15px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+        .text-red { color: #ff3b3b; font-weight: 900; font-size: 22px; font-style: italic; margin: 0; text-transform: uppercase; text-shadow: 2px 2px #000; }
+        .text-white { font-weight: bold; font-size: 24px; margin: -5px 0 0 0; text-transform: uppercase; text-shadow: 2px 2px #000; background: linear-gradient(90deg, #fff, #5c67f2, #fff); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; }
         @keyframes shine { to { background-position: 200% center; } }
 
         /* --- Status Pills --- */
-        .status-pill { background: rgba(255,255,255,0.03); border: 1px solid #1e2533; border-radius: 50px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: center; align-items: center; font-size: 13px; font-weight: bold; width: 90%; }
+        .status-pill { background: rgba(255,255,255,0.03); border: 1px solid #1e2533; border-radius: 50px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: center; align-items: center; font-size: 11px; font-weight: bold; width: 90%; }
         .dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; }
         .glow-green { background: var(--status-green); box-shadow: 0 0 10px var(--status-green); animation: pulse 2s infinite; }
-        .glow-yellow { background: var(--status-yellow); box-shadow: 0 0 10px var(--status-yellow); }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .glow-yellow-lamp { background: var(--status-yellow); box-shadow: 0 0 12px var(--status-yellow); animation: pulseYellow 1s infinite; }
+        @keyframes pulseYellow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.6; } }
+
+        /* --- Counter --- */
+        #realtime-counter { color: var(--status-yellow); font-weight: 900; text-shadow: 0 0 10px rgba(255,204,0,0.4); }
 
         /* --- Page Management --- */
         .page { display: none; width: 100%; max-width: 500px; padding: 15px; box-sizing: border-box; }
@@ -75,23 +63,18 @@
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         /* --- Buttons --- */
-        .btn-blue { 
-            display: flex; align-items: center; justify-content: center; 
-            background: linear-gradient(to bottom, var(--primary-blue), var(--secondary-blue)); 
-            padding: 18px; border-radius: 12px; margin-bottom: 12px; color: white; 
-            text-decoration: none; font-weight: bold; gap: 15px; text-transform: uppercase; 
-            cursor: pointer; transition: 0.2s; border: none; width: 100%;
-        }
-        .btn-blue:active { transform: scale(0.97); }
-        .btn-tiktok { background: #000000; border: 1px solid #333; }
-
+        .btn-blue { display: flex; align-items: center; justify-content: center; background: linear-gradient(to bottom, var(--primary-blue), var(--secondary-blue)); padding: 18px; border-radius: 12px; margin-bottom: 12px; color: white; text-decoration: none; font-weight: bold; gap: 15px; text-transform: uppercase; cursor: pointer; border: none; width: 100%; transition: 0.2s; }
+        .btn-blue:active { transform: scale(0.95); }
+        
         /* --- Detail Card --- */
-        .detail-card { background: #1a2235; border-radius: 20px; padding: 25px; border: 1px solid #2d3748; }
-        .sub-btn-link { background: #5c67f2; color: white; padding: 18px; border-radius: 12px; text-align: center; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
+        .detail-card { background: #1a2235; border-radius: 20px; padding: 25px; border: 1px solid #2d3748; text-align: center; }
+        .progress-bg { background: #0d121d; height: 12px; border-radius: 10px; overflow: hidden; border: 1px solid #333; margin-top: 15px;}
+        .progress-bar { background: var(--light-blue); height: 100%; width: 0%; transition: 0.3s; }
+        
+        .sub-btn-link { background: #5c67f2; color: white; padding: 18px; border-radius: 12px; text-align: center; font-weight: bold; margin-bottom: 15px; display: none; align-items: center; justify-content: center; gap: 10px; text-decoration: none; animation: shakeBtn 2s infinite; }
+        @keyframes shakeBtn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
-        /* --- Footer --- */
-        .footer { text-align: center; margin-top: 50px; padding-bottom: 40px; color: var(--text-gray); font-size: 14px; line-height: 1.6; }
-        .footer b { color: white; }
+        .footer { text-align: center; margin-top: 50px; padding-bottom: 40px; color: var(--text-gray); font-size: 14px; }
     </style>
 </head>
 <body>
@@ -104,7 +87,7 @@
                 <span>KIPAS</span>
             </div>
         </div>
-        <a href="https://ffkipas.my.id/saluran" class="btn-saluran"><i class="fab fa-whatsapp"></i> Saluran</a>
+        <a href="https://youtube.com/@aufa_udin3fh?si=lerO2UKgZJ_lVGyj" target="_blank" class="btn-saluran"><i class="fab fa-youtube"></i> SALURAN</a>
     </nav>
 
     <div id="home-page" class="page active">
@@ -114,59 +97,46 @@
             <p class="text-white">BERDIRI SEJAK 2023</p>
         </div>
 
-        <div class="status-pill">
-            <span class="dot glow-green"></span> STATUS: <span style="color:var(--status-green)">&nbsp;ONLINE</span>
-        </div>
-        <div class="status-pill">
-            <span class="dot glow-yellow"></span> BERHASIL DOWNLOAD: <span id="realtime-counter" style="color:var(--status-yellow); margin-left: 5px;">0</span>
-        </div>
-
+        <div class="status-pill"><span class="dot glow-green"></span> STATUS: <span style="color:var(--status-green)">&nbsp;ONLINE</span></div>
+        <div class="status-pill"><span class="dot glow-yellow-lamp"></span> BERHASIL DOWNLOAD: <span id="realtime-counter">1.245.780</span></div>
+        
         <a class="btn-blue" onclick="showPage('download-page')">
             <i class="fas fa-download" style="font-size:24px"></i>
-            <div style="text-align:center">FFKIPAS OB 52 <br><small style="font-weight:normal; font-size:11px; opacity:0.7">(451 MB.)</small></div>
+            <div style="text-align:center">FFKIPAS OB 52 <br><small style="font-size:11px; opacity:0.7">(451 MB.)</small></div>
         </a>
 
-        <a href="https://ffkipas.my.id/panel" target="_blank" class="btn-blue">
-            <i class="fas fa-tools"></i> PANEL FFKIPAS
-        </a>
-
-        <a href="https://ffkipas.my.id/verifyuid" target="_blank" class="btn-blue">
-            <i class="fas fa-user-check"></i> VERIF MANUAL
-        </a>
-
-        <a href="https://adenpedia.my.id/" target="_blank" class="btn-blue">
-            <i class="fas fa-shopping-cart"></i> FAKE TOP UP
-        </a>
-
-        <a href="https://www.tiktok.com/@fizasukacewek1" target="_blank" class="btn-blue btn-tiktok">
-            <i class="fab fa-tiktok"></i> TIKTOK
-        </a>
+        <a href="https://ffkipas.my.id/panel" target="_blank" class="btn-blue"><i class="fas fa-tools"></i> PANEL FFKIPAS</a>
+        <a href="https://ffkipas.my.id/verifyuid" target="_blank" class="btn-blue"><i class="fas fa-user-check"></i> VERIFIKASI ID</a>
+        <a href="https://adenpedia.my.id/" target="_blank" class="btn-blue"><i class="fas fa-shopping-cart"></i> FAKE TOKO (DIAMOND)</a>
+        <a href="https://www.tiktok.com/@fizasukacewek1" target="_blank" class="btn-blue" style="background:black;"><i class="fab fa-tiktok"></i> TIKTOK</a>
     </div>
 
     <div id="download-page" class="page">
-        <div style="text-align:center; margin-top:20px;">
-            <h1 style="font-size:32px; margin:0">Download <span style="color:var(--light-blue)">KPS</span></h1>
+        <div style="text-align:center; margin:20px 0;">
+            <h1 style="font-size:24px;">DOWNLOAD DI SINI</h1>
             <p style="color:var(--text-gray)">Pilih Perangkat Kamu</p>
-            <a href="#" onclick="showPage('home-page')" style="color:var(--light-blue); text-decoration:none; font-size:14px; display:block; margin-top:10px;">
-                <i class="fas fa-home"></i> Kembali &rarr;
-            </a>
+            <a onclick="showPage('home-page')" style="color:var(--light-blue); cursor:pointer; text-decoration:none;">&larr; Kembali</a>
         </div>
-
-        <div style="display:flex; flex-direction:column; align-items:center; gap:12px; margin:30px 0;">
-            <a class="btn-blue" style="width:80%;" onclick="showPage('android-detail')"><i class="fab fa-android"></i> Android</a>
-            <a class="btn-blue" style="width:80%; background:#2d3748;"><i class="fab fa-apple"></i> iOS</a>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+            <a class="btn-blue" style="width:80%;" onclick="processAndroidClick()"><i class="fab fa-android"></i> Android</a>
+            <a class="btn-blue" style="width:80%; background:#2d3748;" onclick="alert('iOS Belum Tersedia!')"><i class="fab fa-apple"></i> iOS</a>
         </div>
     </div>
 
     <div id="android-detail" class="page">
         <div class="detail-card">
-            <h2 style="margin:0 0 25px 0"><i class="fab fa-android"></i> Android</h2>
-            <span style="color:var(--light-blue); font-weight:bold; display:block; margin-bottom:15px">Link Download</span>
-            
-            <a href="https://sfl.gl/uemBRv" target="_blank" class="sub-btn-link">GAPERLU OBB LAGI (FIX EROR)</a>
-            <a href="https://sfl.gl/P8Sq8C9" target="_blank" class="sub-btn-link"><i class="fas fa-file-code"></i> JSON CONFIG (LAYAR HITAM)</a>
-            
-            <a onclick="showPage('download-page')" style="color:var(--light-blue); text-decoration:none; display:block; text-align:center; margin-top:20px; cursor:pointer;">&larr; Kembali</a>
+            <h2 id="status-title"><i class="fab fa-android"></i> Sabar lagi cooldwn....</h2>
+            <div id="cooldown-box">
+                <p id="expiry-notice" style="font-size:12px; color:#ff4d4d; display:none; margin-bottom:10px;">Link expired! Cooldown ulang 125s ya bang 🗿</p>
+                <h1 id="timer-text" style="color:var(--status-yellow); font-size:40px; margin:10px 0">100</h1>
+                <div class="progress-bg"><div id="progress-bar" class="progress-bar"></div></div>
+            </div>
+            <div id="download-links" style="display:none;">
+                <p style="color:var(--status-green); font-weight:bold; margin-bottom:15px;">Link Siap! Silakan Gass:</p>
+                <a href="https://sfl.gl/uemBRv" target="_blank" class="sub-btn-link" style="display:flex;">GAPERLU OBB LAGI</a>
+                <a href="https://sfl.gl/P8Sq8C9" target="_blank" class="sub-btn-link" style="display:flex;">JSON CONFIG</a>
+            </div>
+            <a onclick="showPage('download-page')" style="color:var(--light-blue); display:block; margin-top:20px; cursor:pointer; text-decoration:none;">&larr; Kembali</a>
         </div>
     </div>
 
@@ -176,8 +146,8 @@
     </div>
 
     <script>
-        let currentCount = 0;
-        const targetInitial = 1460964;
+        let countdownInterval;
+        let currentTotal = parseInt(localStorage.getItem('kipas_total_dl')) || 1245780;
         const el = document.getElementById('realtime-counter');
 
         function showPage(id) {
@@ -186,29 +156,77 @@
             window.scrollTo(0,0);
         }
 
-        function startInitialCounter() {
-            let step = Math.ceil(targetInitial / 80);
-            let timer = setInterval(() => {
-                currentCount += step;
-                if (currentCount >= targetInitial) {
-                    currentCount = targetInitial;
-                    clearInterval(timer);
-                    startRealtimeUpdate();
+        function processAndroidClick() {
+            currentTotal += 125;
+            localStorage.setItem('kipas_total_dl', currentTotal);
+            el.innerText = currentTotal.toLocaleString('id-ID');
+            checkAndroidStatus();
+        }
+
+        function checkAndroidStatus() {
+            const now = Math.floor(Date.now() / 1000);
+            const savedFinish = localStorage.getItem('kipas_cooldown');
+            const expiryTime = localStorage.getItem('kipas_expiry');
+
+            if (expiryTime && now > parseInt(expiryTime)) {
+                localStorage.removeItem('kipas_cooldown');
+                localStorage.removeItem('kipas_expiry');
+                document.getElementById('expiry-notice').style.display = 'block';
+                startCooldown(125, true); 
+                return;
+            }
+
+            if (savedFinish) {
+                let timeLeft = parseInt(savedFinish) - now;
+                if (timeLeft > 0) { startCooldown(timeLeft, false); } 
+                else { showDownloadLinks(); }
+            } else {
+                startCooldown(100, false);
+            }
+        }
+
+        function startCooldown(duration, isHardMode) {
+            showPage('android-detail');
+            const maxDuration = isHardMode ? 125 : 100;
+            const finishTime = Math.floor(Date.now() / 1000) + duration;
+            
+            if (!localStorage.getItem('kipas_cooldown')) {
+                localStorage.setItem('kipas_cooldown', finishTime);
+            }
+
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                const now = Math.floor(Date.now() / 1000);
+                const currentFinish = parseInt(localStorage.getItem('kipas_cooldown'));
+                let timeLeft = currentFinish - now;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    localStorage.setItem('kipas_expiry', Math.floor(Date.now() / 1000) + 3600); // Expired 1 jam
+                    showDownloadLinks();
+                } else {
+                    document.getElementById('timer-text').innerText = timeLeft;
+                    document.getElementById('progress-bar').style.width = ((maxDuration - timeLeft) / maxDuration) * 100 + '%';
                 }
-                el.innerText = currentCount.toLocaleString('id-ID');
-            }, 20);
+            }, 1000);
         }
 
-        function startRealtimeUpdate() {
+        function showDownloadLinks() {
+            showPage('android-detail');
+            document.getElementById('status-title').innerHTML = "Link Aktif!";
+            document.getElementById('cooldown-box').style.display = 'none';
+            document.getElementById('download-links').style.display = 'block';
+        }
+
+        window.onload = () => {
+            el.innerText = currentTotal.toLocaleString('id-ID');
             setInterval(() => {
-                currentCount += 1;
-                el.innerText = currentCount.toLocaleString('id-ID');
-                el.style.textShadow = "0 0 10px #ffcc00";
-                setTimeout(() => el.style.textShadow = "none", 500);
-            }, Math.floor(Math.random() * 4000) + 3000);
-        }
-
-        window.onload = startInitialCounter;
+                let boost = Math.floor(Math.random() * 450) + 50;
+                currentTotal += boost;
+                localStorage.setItem('kipas_total_dl', currentTotal);
+                el.innerText = currentTotal.toLocaleString('id-ID');
+            }, 1500);
+        };
     </script>
 </body>
 </html>
